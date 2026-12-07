@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StepUp Shoes | Modern Footwear Store</title>
+  <style>
+    :root {
+      --primary: #111827;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .cart-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cart-count {
+      background: var(--accent);
+      color: white;
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+      color: white;
+      padding: 4.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      margin-bottom: 1rem;
+      max-width: 700px;
+      margin-inline: auto;
+    }
+
+    .hero p {
+      color: #d1d5db;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      padding: 0.85rem 1.8rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Controls (Search & Filters) */
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 3rem 1.5rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 260px;
+      font-size: 0.95rem;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #f3f4f6;
+    }
+
+    .card-body {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .category-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin: 0.25rem 0;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+    }
+
+    .size-select {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .size-select select {
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      flex: 1;
+    }
+
+    .add-btn {
+      margin-top: auto;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.7rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--accent);
+    }
+
+    /* Size Guide Table */
+    .size-guide {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    .size-guide h2 {
+      margin-bottom: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f3f4f6;
+    }
+
+    /* Cart Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 200;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 100%;
+      max-width: 380px;
+      height: 100%;
+      background: white;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s ease;
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.95rem;
+    }
+
+    .cart-item-info small {
+      color: var(--muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .qty-controls button {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .cart-footer {
+      padding: 1.25rem;
+      border-top: 1px solid var(--border);
+      background: #f9fafb;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Checkout Modal */
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 440px;
+      z-index: 400;
+      display: none;
+    }
+
+    .modal h2 {
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    footer {
+      background: var(--primary);
+      color: #9ca3af;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">StepUp<span>Shoes</span></a>
+      <div class="nav-links">
+        <a href="#catalog">Shop</a>
+        <a href="#size-guide">Size Guide</a>
+        <button class="cart-btn" onclick="toggleCart()">
+          Cart <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <h1>Step Into Comfort, Style & Performance</h1>
+    <p>StepUp Shoes is a modern online footwear store offering stylish, comfortable, and affordable shoes for men and women. Browse, pick your size, and order effortlessly.</p>
+    <a href="#catalog" class="btn-primary">Shop Collection</a>
+  </section>
+
+  <!-- Catalog Section -->
+  <main class="container" id="catalog">
+    <div class="controls">
+      <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterProducts('All', this)">All</button>
+        <button class="filter-btn" onclick="filterProducts('Sneakers', this)">Sneakers</button>
+        <button class="filter-btn" onclick="filterProducts('Running', this)">Running</button>
+        <button class="filter-btn" onclick="filterProducts('Formal', this)">Formal</button>
+      </div>
+      <input type="text" class="search-box" id="search-input" placeholder="Search shoes..." oninput="renderProducts()" />
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+
+    <!-- Size Guide -->
+    <section class="size-guide" id="size-guide">
+      <h2>International Shoe Size Guide</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>UK Size</th>
+            <th>US Men</th>
+            <th>EU Size</th>
+            <th>Foot Length (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>UK 6</td><td>7</td><td>40</td><td>24.5 cm</td></tr>
+          <tr><td>UK 7</td><td>8</td><td>41</td><td>25.4 cm</td></tr>
+          <tr><td>UK 8</td><td>9</td><td>42</td><td>26.2 cm</td></tr>
+          <tr><td>UK 9</td><td>10</td><td>43</td><td>27.1 cm</td></tr>
+          <tr><td>UK 10</td><td>11</td><td>44</td><td>27.9 cm</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
+
+  <!-- Slide-out Cart Drawer -->
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Shopping Cart</h3>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>Total:</span>
+        <span id="cart-total">LKR 0</span>
+      </div>
+      <button class="btn-primary" style="width: 100%;" onclick="openCheckout()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkout-modal">
+    <h2>Complete Your Order</h2>
+    <form id="checkout-form" onsubmit="submitOrder(event)">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="cust-name" required placeholder="e.g. Kasun Perera" />
+      </div>
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <input type="text" id="cust-address" required placeholder="e.g. No. 12, Temple Road, Kandy" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="cust-phone" required placeholder="e.g. 077 123 4567" />
+      </div>
+      <div class="form-group">
+        <label>Payment Method</label>
+        <select id="pay-method">
+          <option>Cash on Delivery (COD)</option>
+          <option>Credit / Debit Card</option>
+          <option>Bank Transfer</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary" style="width: 100%;">Place Order</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 StepUp Shoes E-Commerce Store. Built for E-Commerce Assignment & Hosted on GitHub Pages.</p>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "AeroGlide Runner",
+        category: "Running",
+        price: 12500,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "Urban Classic White",
+        category: "Sneakers",
+        price: 9800,
+        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "Velocity Pro Knit",
+        category: "Running",
+        price: 14200,
+        image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "StreetHype High-Top",
+        category: "Sneakers",
+        price: 15500,
+        image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        name: "Oxford Heritage Leather",
+        category: "Formal",
+        price: 16800,
+        image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        name: "Executive Derby Tan",
+        category: "Formal",
+        price: 14900,
+        image: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    let selectedCategory = "All";
+    let cart = JSON.parse(localStorage.getItem("stepup_cart")) || [];
+
+    function filterProducts(category, btn) {
+      selectedCategory = category;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const search = document.getElementById("search-input").value.toLowerCase();
+
+      const filtered = products.filter(p => {
+        const matchesCat = selectedCategory === "All" || p.category === selectedCategory;
+        const matchesSearch = p.name.toLowerCase().includes(search);
+        return matchesCat && matchesSearch;
+      });
+
+      grid.innerHTML = filtered.map(product => `
+        <div class="card">
+          <img src="${product.image}" alt="${product.name}" />
+          <div class="card-body">
+            <span class="category-tag">${product.category}</span>
+            <h3>${product.name}</h3>
+            <div class="price">LKR ${product.price.toLocaleString()}</div>
+            <div class="size-select">
+              <label for="size-${product.id}">Size:</label>
+              <select id="size-${product.id}">
+                <option value="UK 6">UK 6</option>
+                <option value="UK 7">UK 7</option>
+                <option value="UK 8" selected>UK 8</option>
+                <option value="UK 9">UK 9</option>
+                <option value="UK 10">UK 10</option>
+              </select>
+            </div>
+            <button class="add-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const size = document.getElementById(`size-${productId}`).value;
+      const existing = cart.find(item => item.id === productId && item.size === size);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, size, qty: 1 });
+      }
+
+      saveAndRenderCart();
+      toggleCart(true);
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveAndRenderCart();
+    }
+
+    function saveAndRenderCart() {
+      localStorage.setItem("stepup_cart", JSON.stringify(cart));
+      const cartItemsEl = document.getElementById("cart-items");
+      const cartCountEl = document.getElementById("cart-count");
+      const cartTotalEl = document.getElementById("cart-total");
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      cartCountEl.textContent = totalQty;
+      cartTotalEl.textContent = `LKR ${totalPrice.toLocaleString()}`;
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<p style="color: #6b7280; text-align:center; margin-top:2rem;">Your cart is empty.</p>`;
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <small>Size: ${item.size} | LKR ${item.price.toLocaleString()}</small>
+            <div class="qty-controls">
+              <button onclick="updateQty(${idx}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button onclick="updateQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+          <strong>LKR ${(item.price * item.qty).toLocaleString()}</strong>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(forceOpen = false) {
+      const drawer = document.getElementById("cart-drawer");
+      const overlay = document.getElementById("overlay");
+      if (forceOpen) {
+        drawer.classList.add("open");
+        overlay.style.display = "block";
+      } else {
+        const isOpen = drawer.classList.toggle("open");
+        overlay.style.display = isOpen ? "block" : "none";
+      }
+    }
+
+    function openCheckout() {
+      if (cart.length === 0) {
+        alert("Please add at least one pair of shoes to your cart first!");
+        return;
+      }
+      document.getElementById("cart-drawer").classList.remove("open");
+      document.getElementById("checkout-modal").style.display = "block";
+      document.getElementById("overlay").style.display = "block";
+    }
+
+    function closeAllModals() {
+      document.getElementById("cart-drawer").classList.remove("open");
+      document.getElementById("checkout-modal").style.display = "none";
+      document.getElementById("overlay").style.display = "none";
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById("cust-name").value;
+      const orderNum = Math.floor(1000 + Math.random() * 9000);
+      alert(`Thank you, ${name}! Your order #SU-${orderNum} has been placed successfully.`);
+      cart = [];
+      saveAndRenderCart();
+      document.getElementById("checkout-form").reset();
+      closeAllModals();
+    }
+
+    // Initial Load
+    renderProducts();
